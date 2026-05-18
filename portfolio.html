@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#9c96ac95;
+      --card:#020303;
+      --text:#999da2;
+      --muted:#9fb3c8;
+      --accent:#00b7c2;
+      --accent-dark:#008394;
+      --border:#71767b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Roboto',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92%);margin:auto}
+
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(11,15,20,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:72px;
+    }
+    .logo{
+      font-family:'Orbitron',sans-serif;
+      font-size:1.2rem;
+      color:var(--accent);
+      min-width:180px;
+    }
+    .menu{
+      display:flex;
+      list-style:none;
+      gap:1.2rem;
+    }
+    .menu a{
+      color:var(--text);
+      font-weight:500;
+    }
+    .menu a:hover{color:var(--accent)}
+    .menu-btn{
+      display:none;
+      font-size:1.5rem;
+      cursor:pointer;
+      color:var(--text);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      align-items:center;
+      gap:2rem;
+      padding:4rem 0;
+    }
+    .hero h6{
+      color:var(--muted);
+      font-size:1rem;
+      margin-bottom:.6rem;
+    }
+    .hero h1{
+      font-size:3rem;
+      line-height:1.15;
+      margin-bottom:1rem;
+    }
+    .hero h1 span{
+      display:block;
+      font-size:1.2rem;
+      color:var(--muted);
+      margin-top:.5rem;
+    }
+    .typing{
+      color:var(--accent);
+      min-height:32px;
+      font-size:1.2rem;
+      margin-bottom:1.5rem;
+    }
+    .typing::after{
+      content:"|";
+      animation:blink 1s infinite;
+    }
+    @keyframes blink{
+      50%{opacity:0}
+    }
+    .btns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1rem;
+    }
+    .btn{
+      border:none;
+      background:var(--accent);
+      color:#041014;
+      padding:.85rem 1.3rem;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s;
+    }
+    .btn:hover{background:#12d6e3}
+    .btn.outline{
+      background:transparent;
+      color:var(--text);
+      border:1px solid var(--accent);
+    }
+.hero-card{
+  width:320px;
+  height:320px;
+  margin-inline:auto;
+  border-radius:50%;
+  overflow:hidden;
+  border:6px solid #17303a;
+  box-shadow:0 0 40px rgba(0,183,194,.18);
+}
+
+    section{
+      padding:5rem 0;
+    }
+    .section-title{
+      font-size:2rem;
+      margin-bottom:1.5rem;
+      color:var(--accent);
+      font-family:'Orbitron',sans-serif;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1.4rem;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1.2rem;
+    }
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:1rem;
+    }
+    .skill{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:1rem;
+      text-align:center;
+      font-weight:600;
+    }
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.2rem;
+    }
+    .project h3,.edu h3,.cert h3{margin-bottom:.5rem}
+    .muted{color:var(--muted)}
+
+    form{
+      display:grid;
+      gap:1rem;
+      max-width:650px;
+    }
+    input,textarea{
+      width:100%;
+      padding:1rem;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#0e151d;
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:140px;resize:vertical}
+
+    footer{
+      padding:2rem 0 3rem;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.7);
+      z-index:1100;
+      place-items:center;
+      padding:1rem;
+    }
+    .modal-content{
+      width:min(420px,100%);
+      background:#0f141b;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1.5rem;
+      text-align:center;
+    }
+    .modal-content h3{margin-bottom:1rem}
+    .modal-actions{
+      display:grid;
+      gap:.8rem;
+      margin-top:1rem;
+    }
+    .close{
+      float:right;
+      font-size:1.5rem;
+      cursor:pointer;
+      color:var(--muted);
+    }
+
+    @media (max-width: 860px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+      .btns{justify-content:center}
+      .menu-btn{display:block}
+      .menu{
+        position:fixed;
+        top:72px;
+        right:-100%;
+        width:260px;
+        height:calc(100vh - 72px);
+        background:#0f141b;
+        flex-direction:column;
+        padding:1.5rem;
+        transition:.3s;
+        border-left:1px solid var(--border);
+      }
+      .menu.active{right:0}
+      .grid-2{grid-template-columns:1fr}
+    }
+    .hero-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="logo" id="logoText">Portfolio</div>
+      <ul class="menu" id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-btn" id="menuBtn">☰</div>
+    </div>
+  </nav>
+
+  <section id="home">
+    <div class="container hero">
+      <div>
+        <h6>Hi, I'm</h6>
+        <h1>
+          Imran Pasha
+          <span>Web Developer</span>
+        </h1>
+        <div class="typing" id="typingText"></div>
+        <div class="btns">
+          <button class="btn" id="resumeBtn">Resume</button>
+          <a class="btn outline" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Let's Talk</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card"><img src="Assets/image.jpeg" alt="Imran Pasha M"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="card">
+        <p>
+          I am a passionate web developer interested in building clean, responsive, and user-friendly websites.
+          I enjoy working with HTML, CSS, JavaScript, and Python while continuously improving my front-end and back-end skills.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Bootstrap</div>
+        <div class="skill">Git & GitHub</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="grid-2">
+        <div class="card edu">
+          <h3>Master Of Computer Applications</h3>
+          <p class="muted">Banglore City University| 2023 - 2025</p>
+          <p>Focused on programming, web development, data scince, and software engineering.</p>
+
+        </div>
+        <div class="card edu">
+          <h3>Bachelor Of Computer Applications</h3>
+          <p class="muted">Hindustan First Grade College | 2020 - 2023</p>
+          <p>Focused on programming, web development, data structures, and software engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects">
+        <div class="card project">
+          <h3>Portfolio Website</h3>
+          <p class="muted">HTML, CSS, JavaScript</p>
+          <p>Personal portfolio website with responsive design and smooth scrolling navigation.</p>
+        </div>
+        <div class="card project">
+          <h3>Alzheimer's Disease Detection</h3>
+          <p class="muted">Python, Machine Learning</p>
+          <p>Used MRI data and machine learning to classify Alzheimer's stages with high accuracy.</p>
+        </div>
+        <div class="card project">
+          <h3>Election Prediction Using machine Learning</h3>
+          <p class="muted">Python</p>
+          <p>Developed a model to predict election outcomes based on historical data and voting patterns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <div class="grid-2">
+        <div class="card cert">
+          <h3>Data Scince</h3>
+          <p class="muted">Oracle Cloud Infrastructure</p>
+          <p>learned data scince, machine learning, and data visualization using Oracle Cloud Infrastructure's data scince services.
+          </p>
+        </div>
+        <div class="card cert">
+          <h3>Artificial Intelligence</h3>
+          <p class="muted">Oracle Cloud Infrastructure</p>
+          <p>learned artificial intelligence concepts, neural networks, and deep learning techniques using Oracle Cloud Infrastructure's AI services.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title" allign="center">Contact</h2>
+     <form action="https://formspree.io/f/mlgvelwo" method="POST" id="contactForm" class="card">
+  <input type="text" name="name" placeholder="Your name" required>
+  <input type="email" name="email" placeholder="Your email" required>
+  <textarea name="message" placeholder="Your message" required></textarea>
+  <button class="btn" type="submit">Send Message</button>
+</form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Imran. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="resumeModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h3>Select Resume</h3>
+      <div class="modal-actions">
+        <a href="Assets/Imran_Resume12.pdf" class="btn" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const menu = document.getElementById("menu");
+    menuBtn.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".menu a").forEach(link => {
+      link.addEventListener("click", () => menu.classList.remove("active"));
+    });
+
+    const words = ["Web Developer", "Frontend Learner", "Python Programmer"];
+    const typingText = document.getElementById("typingText");
+    let wordIndex = 0, charIndex = 0, deleting = false;
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      typingText.textContent = deleting
+        ? currentWord.substring(0, charIndex--)
+        : currentWord.substring(0, charIndex++);
+
+      if (!deleting && charIndex === currentWord.length + 1) {
+        deleting = true;
+        setTimeout(typeEffect, 900);
+        return;
+      }
+      if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+      setTimeout(typeEffect, deleting ? 60 : 120);
+    }
+    typeEffect();
+
+    const resumeBtn = document.getElementById("resumeBtn");
+    const resumeModal = document.getElementById("resumeModal");
+    const closeModal = document.getElementById("closeModal");
+
+    resumeBtn.addEventListener("click", () => {
+      resumeModal.style.display = "grid";
+    });
+    closeModal.addEventListener("click", () => {
+      resumeModal.style.display = "none";
+    });
+    window.addEventListener("click", e => {
+      if (e.target === resumeModal) resumeModal.style.display = "none";
+    });
+
+
+    const logoText = document.getElementById("logoText");
+    const logoWords = ["Portfolio"];
+    let li = 0, ci = 0, erase = false, loops = 0;
+
+    function animateLogo() {
+      const word = logoWords[li];
+      logoText.textContent = erase ? word.substring(0, ci--) : word.substring(0, ci++);
+      if (!erase && ci === word.length + 1) {
+        erase = true;
+        setTimeout(animateLogo, 700);
+        return;
+      }
+      if (erase && ci === 0) {
+        erase = false;
+        li = (li + 1) % logoWords.length;
+        loops++;
+        if (loops > 2) {
+          logoText.textContent = "Portfolio";
+          return;
+        }
+      }
+      setTimeout(animateLogo, erase ? 80 : 150);
+    }
+    animateLogo();
+  </script>
+</body>
+</html>

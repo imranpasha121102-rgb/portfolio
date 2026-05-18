@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>User Form</h2>
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter name">
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="number">Number</label>
+      <input type="text" id="number" placeholder="Enter number">
+      <div class="error" id="numberError"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter email">
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="btn-group">
+      <button class="add-btn" onclick="addData()">Create</button>
+      <button class="update-btn" onclick="updateData()">Update</button>
+      <button class="delete-btn" onclick="deleteData()">Delete</button>
+      <button class="clear-btn" onclick="clearForm()">Clear</button>
+    </div>
+
+    <table id="crudTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Number</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    let selectedRow = null;
+
+    function clearErrors() {
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("numberError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+    }
+
+    function validateForm() {
+      clearErrors();
+
+      let name = document.getElementById("name").value.trim();
+      let number = document.getElementById("number").value.trim();
+      let email = document.getElementById("email").value.trim();
+
+      let isValid = true;
+
+      if (name === "") {
+        document.getElementById("nameError").textContent = "Name is required";
+        isValid = false;
+      } else if (name.length < 3) {
+        document.getElementById("nameError").textContent = "Name must be at least 3 characters";
+        isValid = false;
+      }
+
+      let numberPattern = /^[0-9]{10}$/;
+      if (number === "") {
+        document.getElementById("numberError").textContent = "Number is required";
+        isValid = false;
+      } else if (!numberPattern.test(number)) {
+        document.getElementById("numberError").textContent = "Enter a valid 10-digit number";
+        isValid = false;
+      }
+
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === "") {
+        document.getElementById("emailError").textContent = "Email is required";
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email address";
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    function addData() {
+      if (!validateForm()) {
+        return;
+      }
+
+      let name = document.getElementById("name").value.trim();
+      let number = document.getElementById("number").value.trim();
+      let email = document.getElementById("email").value.trim();
+
+      let table = document.getElementById("crudTable").getElementsByTagName("tbody")[0];
+      let newRow = table.insertRow();
+
+      newRow.insertCell(0).innerHTML = name;
+      newRow.insertCell(1).innerHTML = number;
+      newRow.insertCell(2).innerHTML = email;
+
+      newRow.onclick = function() {
+        selectedRow = this;
+        document.getElementById("name").value = this.cells[0].innerHTML;
+        document.getElementById("number").value = this.cells[1].innerHTML;
+        document.getElementById("email").value = this.cells[2].innerHTML;
+      };
+
+      clearForm();           
+    }
+
+    function updateData() {
+      if (selectedRow == null) {
+        alert("Please select a row to update");
+        return;
+      }
+
+      if (!validateForm()) {
+        return;
+      }
+
+      selectedRow.cells[0].innerHTML = document.getElementById("name").value.trim();
+      selectedRow.cells[1].innerHTML = document.getElementById("number").value.trim();
+      selectedRow.cells[2].innerHTML = document.getElementById("email").value.trim();
+
+      clearForm();
+    }
+
+    function deleteData() {
+      if (selectedRow == null) {
+        alert("Please select a row to delete");
+        return;
+      }
+
+      selectedRow.remove();
+      clearForm();
+    }
+
+    function clearForm() {
+      document.getElementById("name").value = "";
+      document.getElementById("number").value = "";
+      document.getElementById("email").value = "";
+      clearErrors();
+      selectedRow = null;
+    }
+  </script>
+
+</body>
+</html>

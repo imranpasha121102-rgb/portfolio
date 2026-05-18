@@ -1,1 +1,10 @@
 my name is imran pasha
+
+git init
+
+git add . or git add filename with the extension or git add README.MD
+ex: git add text.txt image.jpeg
+
+git commit -m "third commit"
+
+git push
